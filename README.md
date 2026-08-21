@@ -64,10 +64,7 @@ Từ các comment trong file, có thể thấy các nguyên tắc xuyên suốt:
 3. Cài font **Fira Code** hoặc **JetBrains Mono** (có ligature) để hiển thị đúng như cấu hình.
 4. Nếu dùng Vim keybindings, cài extension **VSCodeVim** trước khi áp dụng phần `vim.*` trong `setting.json`.
 
-## ⚠️ Lưu ý
 
-- File `setting.json` khá dài và mang tính **cá nhân hóa cao** (theo workflow của tác giả với zsh, Claude Code, Vue/Vite). Nên xem qua và chỉnh sửa cho phù hợp với máy/stack của bạn trước khi áp dụng toàn bộ, thay vì copy nguyên xi.
-- Một số phần phụ thuộc extension cụ thể (GitLens, Vim, i18n-ally, errorLens...) — cần cài extension tương ứng thì các setting mới có tác dụng.
 
 ## 📄 License
 
