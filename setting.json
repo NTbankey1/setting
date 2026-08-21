@@ -1,4 +1,7 @@
 {
+  // ================================================================
+  // ĐÃ CẢI THIỆN SÂU CHO ĐỌC / VIẾT CODE (xem tóm tắt thay đổi ở cuối chat)
+  // ================================================================
   // ===== CORE EDITOR SETTINGS =====
   "editor.fontFamily": "'Fira Code', 'JetBrains Mono', Consolas, monospace",
   "editor.fontLigatures": true,
@@ -13,20 +16,49 @@
     "source.organizeImports": "explicit",
     "source.fixAll": "explicit"
   },
-  // ===== VISUAL ENHANCEMENTS (giảm tải GPU/CPU, giữ chức năng chính) =====
+  // ===== VISUAL ENHANCEMENTS (cân bằng hiệu năng và khả năng đọc code) =====
   "editor.bracketPairColorization.enabled": true,
   "editor.guides.bracketPairs": "active",
+  "editor.guides.bracketPairsHorizontal": "active",
   "editor.guides.indentation": true,
-  "editor.stickyScroll.enabled": false,
-  "editor.minimap.enabled": false,
+  "editor.guides.highlightActiveIndentation": true,
+  // Bật lại sticky scroll: khi đọc code dài, luôn thấy hàm/class cha đang ở trong -> giảm mất ngữ cảnh
+  "editor.stickyScroll.enabled": true,
+  "editor.stickyScroll.maxLineCount": 5,
+  "editor.stickyScroll.defaultModel": "foldingProviderModel",
+  // Minimap dạng "gọn": vẫn cho overview toàn file khi đọc, nhưng tắt render ký tự để nhẹ GPU hơn bản full
+  "editor.minimap.enabled": true,
+  "editor.minimap.renderCharacters": false,
+  "editor.minimap.maxColumn": 80,
+  "editor.minimap.scale": 2,
+  "editor.minimap.showSlider": "mouseover",
+  "editor.minimap.autohide": true,
   "editor.smoothScrolling": false,
   "editor.cursorBlinking": "blink",
+  "editor.cursorSmoothCaretAnimation": "off",
   "editor.renderWhitespace": "boundary",
   "editor.renderControlCharacters": false,
-  "editor.inlayHints.enabled": "offUnlessPressed",
+  "editor.renderLineHighlight": "all",
+  "editor.matchBrackets": "always",
+  "editor.occurrencesHighlight": "multiFile",
+  "editor.selectionHighlight": true,
+  "editor.linkedEditing": true,
+  // Bật inlay hints (tên tham số, kiểu suy luận) — cực hữu ích khi ĐỌC code, cấu hình chi tiết theo ngôn ngữ ở dưới
+  "editor.inlayHints.enabled": "on",
+  "editor.inlayHints.fontSize": 12,
   "editor.semanticHighlighting.enabled": true,
+  // ===== ĐIỀU HƯỚNG / PEEK (đọc code nhanh hơn) =====
+  "editor.definitionLinkOpensInPeek": false,
+  "editor.gotoLocation.multipleDefinitions": "peek",
+  "editor.gotoLocation.multipleReferences": "peek",
+  "editor.gotoLocation.multipleImplementations": "peek",
+  "editor.hover.delay": 250,
+  "editor.hover.sticky": true,
   // ===== SUGGESTIONS & INTELLISENSE =====
   "editor.suggestSelection": "first",
+  "editor.suggest.preview": true,
+  "editor.suggest.showStatusBar": true,
+  "editor.tabCompletion": "on",
   "editor.quickSuggestions": {
     "other": true,
     "comments": false,
@@ -34,11 +66,17 @@
   },
   "editor.acceptSuggestionOnEnter": "on",
   "editor.parameterHints.enabled": true,
-  "editor.hover.delay": 300,
   // ===== SEARCH & FIND =====
   "editor.find.seedSearchStringFromSelection": "always",
   "editor.find.autoFindInSelection": "multiline",
+  "search.smartCase": true,
+  "search.useIgnoreFiles": true,
+  "search.searchOnType": true,
   // ===== WORKBENCH SETTINGS =====
+  // Breadcrumb: thiếu ở bản gốc — rất quan trọng để biết đang ở đâu trong cây file/symbol khi đọc code
+  "breadcrumbs.enabled": true,
+  "breadcrumbs.symbolPath": "on",
+  "breadcrumbs.filePath": "on",
   "workbench.editor.tabActionLocation": "left",
   "workbench.fontAliasing": "antialiased",
   "workbench.iconTheme": "material-icon-theme",
@@ -52,7 +90,9 @@
   "workbench.editor.limit.perEditorGroup": true,
   "workbench.editor.limit.value": 8,
   "workbench.editor.enablePreview": false,
+  "workbench.editor.pinnedTabSizing": "shrink",
   "workbench.sideBar.location": "right",
+  "workbench.secondarySideBar.defaultVisibility": "hidden",
   // ===== WINDOW SETTINGS =====
   "window.dialogStyle": "custom",
   "window.nativeTabs": true,
@@ -62,9 +102,12 @@
   // ===== DEBUG & DIFF SETTINGS =====
   "debug.onTaskErrors": "debugAnyway",
   "diffEditor.ignoreTrimWhitespace": false,
+  "diffEditor.renderSideBySide": true,
+  "diffEditor.wordWrap": "inherit",
   // ===== EXPLORER SETTINGS =====
   "explorer.confirmDelete": false,
   "explorer.confirmDragAndDrop": false,
+  "explorer.compactFolders": true,
   "explorer.fileNesting.enabled": true,
   "explorer.fileNesting.expand": false,
   "explorer.fileNesting.patterns": {
@@ -110,7 +153,7 @@
     "BUILD.bazel": "*.bzl, *.bazel, *.bazelrc, bazel.rc, .bazelignore, .bazelproject, WORKSPACE",
     "CMakeLists.txt": "*.cmake, *.cmake.in, .cmake-format.yaml, CMakePresets.json",
     "I*.cs": "$(capture).cs",
-    "artisan": "*.env, .babelrc*, .codecov, .cssnanorc*, .env.*, .envrc, .htmlnanorc*, .lighthouserc.*, .mocha*, .postcssrc*, .terserrc*, api-extractor.json, ava.config.*, babel.config.*, contentlayer.config.*, cssnano.config.*, cypress.*, env.d.ts, formkit.config.*, formulate.config.*, histoire.config.*, htmlnanorc.*, jasmine.*, jest.config.*, jsconfig.*, karma*, lighthouserc.*, playwright.config.*, postcss.config.*, puppeteer.config.*, rspack.config.*, server.php, svgo.config.*, tailwind.config.*, tsconfig.*, tsdoc.*, uno.config.*, unocss.config.*, vitest.config.*, webpack.config.*, webpack.mix.js, windi.config.*",
+    "artisan": "*.env, .babelrc*, .codecov, .cssnanorc*, .env.*, .envrc, .htmlnanorc*, .lighthouserc.*, .mocha*, .postcssrc*, .terserrc*, api-extractor.json, ava.config.*, babel.config.*, contentlayer.config.*, cssnano.config.*, cypress.*, env.d.ts, formkit.config.*, formulate.config.*, histoire.config.*, htmlnanorc.*, jasmine.*, jest.config.*, jsconfig.*, karma*, lighthouserc.*, playwright.config.*, postcss.config.*, puppeteer.config.*, rspack.config.*, svgo.config.*, tailwind.config.*, tsconfig.*, tsdoc.*, uno.config.*, unocss.config.*, vitest.config.*, webpack.config.*, webpack.mix.js, windi.config.*",
     "astro.config.*": "*.env, .babelrc*, .codecov, .cssnanorc*, .env.*, .envrc, .htmlnanorc*, .lighthouserc.*, .mocha*, .postcssrc*, .terserrc*, api-extractor.json, ava.config.*, babel.config.*, contentlayer.config.*, cssnano.config.*, cypress.*, env.d.ts, formkit.config.*, formulate.config.*, histoire.config.*, htmlnanorc.*, jasmine.*, jest.config.*, jsconfig.*, karma*, lighthouserc.*, playwright.config.*, postcss.config.*, puppeteer.config.*, rspack.config.*, svgo.config.*, tailwind.config.*, tsconfig.*, tsdoc.*, uno.config.*, unocss.config.*, vitest.config.*, webpack.config.*, windi.config.*",
     "cargo.toml": ".clippy.toml, .rustfmt.toml, cargo.lock, clippy.toml, cross.toml, rust-toolchain.toml, rustfmt.toml",
     "composer.json": ".php*.cache, composer.lock, phpunit.xml*, psalm*.xml",
@@ -141,7 +184,21 @@
   // ===== FILE SETTINGS =====
   "files.eol": "\n",
   "files.insertFinalNewline": true,
+  "files.trimTrailingWhitespace": true,
   "files.simpleDialog.enable": true,
+  // Tự lưu khi mất focus editor: giảm rủi ro mất code, không gây phiền (không autosave theo từng ký tự)
+  "files.autoSave": "onFocusChange",
+  "files.exclude": {
+    "**/.git": true,
+    "**/node_modules": true,
+    "**/__pycache__": true,
+    "**/.pytest_cache": true,
+    "**/.mypy_cache": true,
+    "**/.venv": false,
+    "**/venv": false,
+    "**/dist": false,
+    "**/build": false
+  },
   // ===== GIT SETTINGS =====
   "git.autofetch": true,
   "git.confirmSync": false,
@@ -149,9 +206,11 @@
   "git.untrackedChanges": "separate",
   "git.ignoreRebaseWarning": true,
   "git.replaceTagsWhenPull": true,
+  "git.ignoreLimitWarning": true,
+  "git.openRepositoryInParentFolders": "always",
   // ===== SCM SETTINGS =====
   "scm.diffDecorationsGutterWidth": 2,
-  // ===== TERMINAL SETTINGS - OPTIMIZED FOR ZSH (đã giảm tải render) =====
+  // ===== TERMINAL SETTINGS - OPTIMIZED FOR ZSH + CLAUDE CODE (đã tối ưu cho review code) =====
   "terminal.integrated.cursorBlinking": true,
   "terminal.integrated.cursorStyle": "line",
   "terminal.integrated.cursorWidth": 1,
@@ -160,7 +219,8 @@
   "terminal.integrated.fontWeight": "400",
   "terminal.integrated.lineHeight": 1.1,
   "terminal.integrated.letterSpacing": 0.2,
-  "terminal.integrated.scrollback": 5000,
+  // Tăng scrollback vì Claude Code review code hay in diff/log dài, tránh mất log
+  "terminal.integrated.scrollback": 20000,
   "terminal.integrated.fastScrollSensitivity": 4,
   "terminal.integrated.mouseWheelScrollSensitivity": 3,
   "terminal.integrated.smoothScrolling": false,
@@ -170,7 +230,9 @@
   "terminal.integrated.confirmOnExit": "hasChildProcesses",
   "terminal.integrated.confirmOnKill": "editor",
   "terminal.integrated.enableImages": true,
-  "terminal.integrated.gpuAcceleration": "on",
+  // "canvas" ổn định hơn "on" khi app TUI như Claude Code in nhiều dòng liên tục;
+  // nếu vẫn giật/nhấp nháy, đổi tiếp thành "off"
+  "terminal.integrated.gpuAcceleration": "canvas",
   "terminal.integrated.tabs.enabled": true,
   "terminal.integrated.tabs.hideCondition": "never",
   "terminal.integrated.tabs.location": "left",
@@ -250,23 +312,38 @@
   "terminal.integrated.inheritEnv": true,
   "terminal.integrated.detectLocale": "auto",
   "terminal.integrated.enablePersistentSessions": true,
-  "terminal.integrated.persistentSessionScrollback": 3000,
+  // Tăng theo scrollback ở trên để không mất lịch sử review khi reload session
+  "terminal.integrated.persistentSessionScrollback": 10000,
   "terminal.integrated.showExitAlert": false,
   "terminal.integrated.bellDuration": 0,
   "terminal.integrated.unicodeVersion": "11",
   "terminal.integrated.localEchoLatencyThreshold": 30,
+  // Thêm "claude" để tránh local-echo "đoán" ký tự trước khi Claude Code
+  // kịp vẽ lại màn hình (app TUI redraw liên tục) -> tránh giật/lệch chữ
   "terminal.integrated.localEchoExcludePrograms": [
     "vim",
     "vi",
     "nano",
     "emacs",
     "tmux",
-    "screen"
+    "screen",
+    "claude"
   ],
   "terminal.integrated.allowTransparency": false,
   "terminal.integrated.opacity": 1,
+  "terminal.integrated.enableVisualBell": false,
+  "accessibility.signals.terminalBell": {
+    "sound": "off"
+  },
   // ===== EXTENSIONS SETTINGS =====
   "extensions.autoUpdate": "off",
+  "settingsSync.ignoredExtensions": [
+    "google.gemini-cli-vscode-ide-companion",
+    "formulahendry.auto-rename-tag",
+    "dbaeumer.vscode-eslint",
+    "xabikos.javascriptsnippets",
+    "ms-toolsai.jupyter-renderers"
+  ],
   // ===== EMMET SETTINGS =====
   "emmet.showSuggestionsAsSnippets": true,
   "emmet.triggerExpansionOnTab": false,
@@ -280,11 +357,12 @@
     "Grammarly",
     "eslint"
   ],
-  // ===== ESLINT SETTINGS (chỉ validate code, bỏ md/json/yaml/toml để nhẹ hơn) =====
+  // ===== ESLINT SETTINGS (chỉ validate logic; format do Prettier lo, tránh 2 công cụ đè nhau) =====
   "eslint.codeAction.showDocumentation": {
     "enable": true
   },
   "eslint.quiet": true,
+  "eslint.format.enable": false,
   "eslint.rules.customizations": [
     {
       "rule": "style/*",
@@ -355,6 +433,8 @@
   "gitlens.codeLens.authors.enabled": false,
   "gitlens.codeLens.enabled": false,
   "gitlens.codeLens.recentChange.enabled": false,
+  "gitlens.ai.model": "vscode",
+  "gitlens.ai.vscode.model": "copilot:gpt-4.1",
   "gitlens.menus": {
     "editor": {
       "blame": false,
@@ -407,11 +487,14 @@
   "iconify.inplace": false,
   // ===== SVG SETTINGS =====
   "svg.preview.mode": "svg",
-  // ===== PRETTIER SETTINGS =====
-  "prettier.enable": false,
-  "prettier.printWidth": 200,
+  // ===== PRETTIER SETTINGS (bật lại — đây là formatter chính cho web/JSON/YAML/MD) =====
+  "prettier.enable": true,
+  "prettier.requireConfig": false,
+  "prettier.printWidth": 100,
   "prettier.semi": false,
   "prettier.singleQuote": true,
+  "prettier.trailingComma": "all",
+  "prettier.arrowParens": "always",
   // ===== VIM SETTINGS =====
   "vim.cursorStylePerMode": [
     "line",
@@ -1046,7 +1129,7 @@
       "before": [
         "<leader>",
         "d",
-        "l"
+        "L"
       ],
       "commands": [
         "editor.debug.action.logpoint"
@@ -1605,6 +1688,8 @@
       ]
     },
     // ===== SYSTEM TERMINAL & EXTERNAL TOOLS =====
+    // Lưu ý: nhóm phím dưới đây dùng chung prefix "t" với nhóm TASKS ở trên.
+    // 4 phím trùng (k/c/r/t) đã được đổi thành chữ HOA để không đè lệnh tasks.
     {
       "before": [
         "<leader>",
@@ -1619,7 +1704,7 @@
       "before": [
         "<leader>",
         "t",
-        "k"
+        "K"
       ],
       "commands": [
         "workbench.action.terminal.kill"
@@ -1629,7 +1714,7 @@
       "before": [
         "<leader>",
         "t",
-        "c"
+        "C"
       ],
       "commands": [
         "workbench.action.terminal.clear"
@@ -1689,7 +1774,7 @@
       "before": [
         "<leader>",
         "t",
-        "r"
+        "R"
       ],
       "commands": [
         "workbench.action.terminal.rename"
@@ -1709,7 +1794,7 @@
       "before": [
         "<leader>",
         "t",
-        "t"
+        "T"
       ],
       "commands": [
         "workbench.action.terminal.toggleTerminal"
@@ -2545,7 +2630,7 @@
       "before": [
         "<leader>",
         "n",
-        "c"
+        "C"
       ],
       "commands": [
         "workbench.action.terminal.clear"
@@ -2642,10 +2727,12 @@
       ]
     },
     // ===== SYSTEM MONITORING & LOGS =====
+    // Đổi prefix từ "m" -> "u" vì "m,l" và "m,t" trước đây đè lên
+    // nhóm transform-to-lowercase/titlecase ở CODE EDITING phía trên.
     {
       "before": [
         "<leader>",
-        "m",
+        "u",
         "l"
       ],
       "commands": [
@@ -2655,7 +2742,7 @@
     {
       "before": [
         "<leader>",
-        "m",
+        "u",
         "p"
       ],
       "commands": [
@@ -2665,7 +2752,7 @@
     {
       "before": [
         "<leader>",
-        "m",
+        "u",
         "r"
       ],
       "commands": [
@@ -2675,7 +2762,7 @@
     {
       "before": [
         "<leader>",
-        "m",
+        "u",
         "s"
       ],
       "commands": [
@@ -2685,7 +2772,7 @@
     {
       "before": [
         "<leader>",
-        "m",
+        "u",
         "t"
       ],
       "commands": [
@@ -2695,7 +2782,7 @@
     {
       "before": [
         "<leader>",
-        "m",
+        "u",
         "w"
       ],
       "commands": [
@@ -2705,7 +2792,7 @@
     {
       "before": [
         "<leader>",
-        "m",
+        "u",
         "c"
       ],
       "commands": [
@@ -2715,7 +2802,7 @@
     {
       "before": [
         "<leader>",
-        "m",
+        "u",
         "k"
       ],
       "commands": [
@@ -2725,7 +2812,7 @@
     {
       "before": [
         "<leader>",
-        "m",
+        "u",
         "e"
       ],
       "commands": [
@@ -2735,7 +2822,7 @@
     {
       "before": [
         "<leader>",
-        "m",
+        "u",
         "h"
       ],
       "commands": [
@@ -2745,7 +2832,7 @@
     {
       "before": [
         "<leader>",
-        "m",
+        "u",
         "q"
       ],
       "commands": [
@@ -2755,7 +2842,7 @@
     {
       "before": [
         "<leader>",
-        "m",
+        "u",
         "R"
       ],
       "commands": [
@@ -2765,7 +2852,7 @@
     {
       "before": [
         "<leader>",
-        "m",
+        "u",
         "D"
       ],
       "commands": [
@@ -2775,7 +2862,7 @@
     {
       "before": [
         "<leader>",
-        "m",
+        "u",
         "N"
       ],
       "commands": [
@@ -2785,7 +2872,7 @@
     {
       "before": [
         "<leader>",
-        "m",
+        "u",
         "S"
       ],
       "commands": [
@@ -2795,7 +2882,7 @@
     {
       "before": [
         "<leader>",
-        "m",
+        "u",
         "L"
       ],
       "commands": [
@@ -2805,7 +2892,7 @@
     {
       "before": [
         "<leader>",
-        "m",
+        "u",
         "W"
       ],
       "commands": [
@@ -2815,7 +2902,7 @@
     {
       "before": [
         "<leader>",
-        "m",
+        "u",
         "C"
       ],
       "commands": [
@@ -2825,7 +2912,7 @@
     {
       "before": [
         "<leader>",
-        "m",
+        "u",
         "H"
       ],
       "commands": [
@@ -2835,7 +2922,7 @@
     {
       "before": [
         "<leader>",
-        "m",
+        "u",
         "K"
       ],
       "commands": [
@@ -2845,7 +2932,7 @@
     {
       "before": [
         "<leader>",
-        "m",
+        "u",
         "E"
       ],
       "commands": [
@@ -2855,7 +2942,7 @@
     {
       "before": [
         "<leader>",
-        "m",
+        "u",
         "T"
       ],
       "commands": [
@@ -2865,7 +2952,7 @@
     {
       "before": [
         "<leader>",
-        "m",
+        "u",
         "P"
       ],
       "commands": [
@@ -3032,7 +3119,7 @@
     "<C-m>": false,
     "<C-q>": false
   },
-  // ===== PYTHON SETTINGS - DEEP PROGRAMMING OPTIMIZED (đã giảm tải Pylance) =====
+  // ===== PYTHON SETTINGS - DEEP PROGRAMMING OPTIMIZED (Pylance + Ruff, đã kích hoạt thật sự) =====
   "python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python",
   "python.analysis.autoImportCompletions": true,
   "python.analysis.autoSearchPaths": true,
@@ -3046,9 +3133,11 @@
   "python.analysis.useLibraryCodeForTypes": true,
   "python.analysis.completeFunctionParens": true,
   "python.analysis.indexing": true,
-  "python.analysis.inlayHints.functionReturnTypes": false,
+  // Bật hint kiểu trả về + tên tham số khi gọi hàm: giúp đọc code Python nhanh hơn mà không cần hover
+  "python.analysis.inlayHints.functionReturnTypes": true,
   "python.analysis.inlayHints.variableTypes": false,
-  "python.analysis.inlayHints.pytestParameters": false,
+  "python.analysis.inlayHints.pytestParameters": true,
+  "python.analysis.inlayHints.callArgumentNames": "all",
   "python.analysis.packageIndexDepths": [
     {
       "name": "pandas",
@@ -3091,27 +3180,11 @@
       "depth": 1
     }
   ],
-  "python.linting.enabled": true,
-  "python.linting.pylintEnabled": false,
-  "python.linting.flake8Enabled": true,
-  "python.linting.mypyEnabled": true,
-  "python.linting.banditEnabled": true,
-  "python.linting.pydocstyleEnabled": true,
-  "python.linting.prospectorEnabled": false,
-  "python.linting.pylamaEnabled": false,
-  "python.linting.lintOnSave": true,
-  "python.linting.maxNumberOfProblems": 200,
-  "python.formatting.provider": "black",
-  "python.formatting.blackArgs": [
-    "--line-length=88",
-    "--target-version=py311"
-  ],
-  "python.formatting.blackPath": "black",
-  "python.sortImports.args": [
-    "--profile=black",
-    "--line-length=88"
-  ],
-  "python.sortImports.path": "isort",
+  // Bật Ruff thật sự (comment cũ chỉ gợi ý, chưa từng bật) — cần cài extension charliermarsh.ruff
+  "ruff.lint.enable": true,
+  "ruff.organizeImports": true,
+  "ruff.fixAll": true,
+  "ruff.lineLength": 100,
   "python.testing.pytestEnabled": true,
   "python.testing.unittestEnabled": false,
   "python.testing.pytestArgs": [
@@ -3190,6 +3263,8 @@
     "reportCallIssue": "error"
   },
   // ===== DART/FLUTTER SETTINGS =====
+  // GỢI Ý: đường dẫn này mang tính máy cá nhân — nên chuyển sang .vscode/settings.json
+  // của từng workspace Flutter thay vì để ở User settings.
   "dart.flutterSdkPath": "/tmp/flutter",
   // ===== TELEMETRY SETTINGS =====
   "telemetry.telemetryLevel": "off",
@@ -3226,12 +3301,12 @@
       "vendor": true
     },
     "hints": {
-      "assignVariableTypes": false,
-      "compositeLiteralFields": false,
+      "assignVariableTypes": true,
+      "compositeLiteralFields": true,
       "compositeLiteralTypes": false,
-      "constantValues": false,
+      "constantValues": true,
       "functionTypeParameters": false,
-      "parameterNames": false,
+      "parameterNames": true,
       "rangeVariableTypes": false
     },
     "build.directoryFilters": [
@@ -3289,8 +3364,6 @@
     "-race",
     "-count=1",
     "-v",
-    "-s",
-    "-benchtime=5s",
     "-timeout=5m"
   ],
   "go.testTimeout": "5m",
@@ -3300,13 +3373,14 @@
   "go.enableCodeLens": {
     "runtest": true
   },
-  "go.inlayHints.compositeLiteralFields": false,
+  // Bật một số inlay hint hữu ích cho đọc code Go (tên tham số, kiểu suy luận từ :=, giá trị hằng)
+  "go.inlayHints.compositeLiteralFields": true,
   "go.inlayHints.compositeLiteralTypes": false,
   "go.inlayHints.functionTypeParameters": false,
-  "go.inlayHints.parameterNames": false,
+  "go.inlayHints.parameterNames": true,
   "go.inlayHints.rangeVariableTypes": false,
-  "go.inlayHints.constantValues": false,
-  "go.inlayHints.assignVariableTypes": false,
+  "go.inlayHints.constantValues": true,
+  "go.inlayHints.assignVariableTypes": true,
   "go.diagnostic.vulncheck": "off",
   "go.toolsEnvVars": {
     "GOFLAGS": "-buildvcs=false"
@@ -3321,6 +3395,35 @@
   "go.gotoSymbol.includeImports": true,
   "go.gotoSymbol.includeGoroot": false,
   "go.docsTool": "godoc",
+  // ===== RUST-ANALYZER SETTINGS =====
+  // Đã bỏ "linkedProjects" cố định 18 Cargo.toml -> để rust-analyzer
+  // tự phát hiện project theo workspace đang mở, tránh load cùng lúc
+  // toàn bộ 18 project (nguyên nhân chính gây RAM cao).
+  // Nếu cần làm việc song song nhiều project, hãy dùng multi-root
+  // workspace (.code-workspace) riêng cho từng project thay vì gộp hết ở đây.
+  "rust-analyzer.cachePriming.numThreads": "physical",
+  "rust-analyzer.checkOnSave": true,
+  "rust-analyzer.check.command": "clippy",
+  "rust-analyzer.check.allTargets": false,
+  "rust-analyzer.check.extraArgs": [
+    "--",
+    "-D",
+    "warnings"
+  ],
+  "rust-analyzer.imports.granularity.group": "module",
+  "rust-analyzer.assist.importMergeBehaviour": "module",
+  "rust-analyzer.cargo.buildScripts.invocationStrategy": "per_workspace",
+  // Thiếu ở bản gốc: inlay hints của rust-analyzer — quan trọng bậc nhất khi đọc Rust
+  // (type ẩn của let, hint tham số, kiểu trả về của closure).
+  "rust-analyzer.inlayHints.typeHints.enable": true,
+  "rust-analyzer.inlayHints.parameterHints.enable": true,
+  "rust-analyzer.inlayHints.chainingHints.enable": true,
+  "rust-analyzer.inlayHints.closureReturnTypeHints.enable": "with_block",
+  "rust-analyzer.inlayHints.lifetimeElisionHints.enable": "skip_trivial",
+  "rust-analyzer.inlayHints.reborrowHints.enable": "never",
+  "rust-analyzer.lens.enable": true,
+  "rust-analyzer.lens.run.enable": true,
+  "rust-analyzer.lens.debug.enable": true,
   // ===== SYSTEM PROGRAMMING LANGUAGE SETTINGS =====
   "[dockercompose]": {
     "editor.insertSpaces": true,
@@ -3337,6 +3440,7 @@
     "editor.stickyScroll.defaultModel": "foldingProviderModel",
     "editor.suggest.insertMode": "replace",
     "editor.formatOnSave": true,
+    "editor.defaultFormatter": "llvm-vs-code-extensions.vscode-clangd",
     "editor.codeActionsOnSave": {
       "source.organizeImports": "always",
       "source.fixAll": "always"
@@ -3348,6 +3452,7 @@
     "editor.stickyScroll.defaultModel": "foldingProviderModel",
     "editor.suggest.insertMode": "replace",
     "editor.formatOnSave": true,
+    "editor.defaultFormatter": "llvm-vs-code-extensions.vscode-clangd",
     "editor.codeActionsOnSave": {
       "source.organizeImports": "always",
       "source.fixAll": "always"
@@ -3358,7 +3463,7 @@
     "editor.tabSize": 4,
     "editor.formatOnSave": true,
     "editor.formatOnSaveMode": "file",
-    "editor.stickyScroll.enabled": false,
+    "editor.defaultFormatter": "rust-lang.rust-analyzer",
     "editor.codeActionsOnSave": {
       "source.organizeImports": "always",
       "source.fixAll": "always"
@@ -3367,27 +3472,24 @@
   "[assembly]": {
     "editor.insertSpaces": true,
     "editor.tabSize": 8,
-    "editor.formatOnSave": false,
-    "editor.stickyScroll.enabled": false
+    "editor.formatOnSave": false
   },
   "[makefile]": {
     "editor.insertSpaces": false,
     "editor.tabSize": 8,
-    "editor.formatOnSave": false,
-    "editor.stickyScroll.enabled": false
+    "editor.formatOnSave": false
   },
   "[cmake]": {
     "editor.insertSpaces": true,
     "editor.tabSize": 2,
-    "editor.formatOnSave": true,
-    "editor.stickyScroll.enabled": false
+    "editor.formatOnSave": true
   },
   "[javascript]": {
     "editor.insertSpaces": true,
     "editor.tabSize": 2,
     "editor.formatOnSave": true,
     "editor.formatOnSaveMode": "file",
-    "editor.stickyScroll.enabled": false,
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
     "editor.codeActionsOnSave": {
       "source.organizeImports": "always",
       "source.fixAll": "always"
@@ -3398,7 +3500,7 @@
     "editor.tabSize": 2,
     "editor.formatOnSave": true,
     "editor.formatOnSaveMode": "file",
-    "editor.stickyScroll.enabled": false,
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
     "editor.codeActionsOnSave": {
       "source.organizeImports": "always",
       "source.fixAll": "always"
@@ -3414,15 +3516,15 @@
       "strings": true
     },
     "editor.parameterHints.enabled": true,
-    "editor.hover.delay": 300,
-    "editor.inlayHints.enabled": "offUnlessPressed"
+    "editor.hover.delay": 250,
+    "editor.inlayHints.enabled": "on"
   },
   "[typescriptreact]": {
     "editor.insertSpaces": true,
     "editor.tabSize": 2,
     "editor.formatOnSave": true,
     "editor.formatOnSaveMode": "file",
-    "editor.stickyScroll.enabled": false,
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
     "editor.codeActionsOnSave": {
       "source.organizeImports": "always",
       "source.fixAll": "always"
@@ -3438,60 +3540,65 @@
       "strings": true
     },
     "editor.parameterHints.enabled": true,
-    "editor.hover.delay": 300,
-    "editor.inlayHints.enabled": "offUnlessPressed"
+    "editor.hover.delay": 250,
+    "editor.inlayHints.enabled": "on"
   },
   "[python]": {
     "editor.insertSpaces": true,
     "editor.tabSize": 4,
     "editor.formatOnSave": true,
     "editor.formatOnSaveMode": "file",
-    "editor.stickyScroll.enabled": false,
+    "editor.defaultFormatter": "charliermarsh.ruff",
     "editor.codeActionsOnSave": {
       "source.organizeImports": "always",
       "source.fixAll": "always"
     },
-    "editor.inlayHints.enabled": "offUnlessPressed"
+    "editor.inlayHints.enabled": "on"
   },
   "[go]": {
     "editor.insertSpaces": false,
     "editor.formatOnSave": true,
     "editor.formatOnSaveMode": "file",
-    "editor.stickyScroll.enabled": false,
+    "editor.defaultFormatter": "golang.go",
     "editor.codeActionsOnSave": {
       "source.organizeImports": "always",
       "source.fixAll": "always"
     },
     "editor.semanticHighlighting.enabled": true,
-    "editor.inlayHints.enabled": "offUnlessPressed"
+    "editor.inlayHints.enabled": "on"
   },
   "[json]": {
     "editor.insertSpaces": true,
     "editor.tabSize": 2,
     "editor.formatOnSave": true,
     "editor.formatOnSaveMode": "file",
-    "editor.stickyScroll.enabled": false
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[jsonc]": {
+    "editor.insertSpaces": true,
+    "editor.tabSize": 2,
+    "editor.formatOnSave": true,
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
   "[yaml]": {
     "editor.insertSpaces": true,
     "editor.tabSize": 2,
     "editor.formatOnSave": true,
     "editor.formatOnSaveMode": "file",
-    "editor.stickyScroll.enabled": false
+    "editor.defaultFormatter": "redhat.vscode-yaml"
   },
   "[toml]": {
     "editor.insertSpaces": true,
     "editor.tabSize": 2,
     "editor.formatOnSave": true,
-    "editor.formatOnSaveMode": "file",
-    "editor.stickyScroll.enabled": false
+    "editor.formatOnSaveMode": "file"
   },
   "[markdown]": {
     "editor.insertSpaces": true,
     "editor.tabSize": 2,
     "editor.formatOnSave": true,
     "editor.formatOnSaveMode": "file",
-    "editor.stickyScroll.enabled": false,
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
     "editor.wordWrap": "on",
     "editor.quickSuggestions": {
       "other": true,
@@ -3503,119 +3610,106 @@
     "editor.insertSpaces": true,
     "editor.tabSize": 2,
     "editor.formatOnSave": true,
-    "editor.formatOnSaveMode": "file",
-    "editor.stickyScroll.enabled": false
+    "editor.formatOnSaveMode": "file"
   },
   "[shell]": {
     "editor.insertSpaces": true,
     "editor.tabSize": 2,
     "editor.formatOnSave": true,
-    "editor.formatOnSaveMode": "file",
-    "editor.stickyScroll.enabled": false
+    "editor.formatOnSaveMode": "file"
   },
   "[bash]": {
     "editor.insertSpaces": true,
     "editor.tabSize": 2,
     "editor.formatOnSave": true,
-    "editor.formatOnSaveMode": "file",
-    "editor.stickyScroll.enabled": false
+    "editor.formatOnSaveMode": "file"
   },
   "[zsh]": {
     "editor.insertSpaces": true,
     "editor.tabSize": 2,
     "editor.formatOnSave": true,
-    "editor.formatOnSaveMode": "file",
-    "editor.stickyScroll.enabled": false
+    "editor.formatOnSaveMode": "file"
   },
   "[powershell]": {
     "editor.insertSpaces": true,
     "editor.tabSize": 2,
     "editor.formatOnSave": true,
-    "editor.formatOnSaveMode": "file",
-    "editor.stickyScroll.enabled": false
+    "editor.formatOnSaveMode": "file"
   },
   "[sql]": {
     "editor.insertSpaces": true,
     "editor.tabSize": 2,
     "editor.formatOnSave": true,
-    "editor.formatOnSaveMode": "file",
-    "editor.stickyScroll.enabled": false
+    "editor.formatOnSaveMode": "file"
   },
   "[html]": {
     "editor.insertSpaces": true,
     "editor.tabSize": 2,
     "editor.formatOnSave": true,
     "editor.formatOnSaveMode": "file",
-    "editor.stickyScroll.enabled": false
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
   "[css]": {
     "editor.insertSpaces": true,
     "editor.tabSize": 2,
     "editor.formatOnSave": true,
     "editor.formatOnSaveMode": "file",
-    "editor.stickyScroll.enabled": false
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
   "[scss]": {
     "editor.insertSpaces": true,
     "editor.tabSize": 2,
     "editor.formatOnSave": true,
     "editor.formatOnSaveMode": "file",
-    "editor.stickyScroll.enabled": false
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
   "[less]": {
     "editor.insertSpaces": true,
     "editor.tabSize": 2,
     "editor.formatOnSave": true,
     "editor.formatOnSaveMode": "file",
-    "editor.stickyScroll.enabled": false
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
   "[xml]": {
     "editor.insertSpaces": true,
     "editor.tabSize": 2,
     "editor.formatOnSave": true,
-    "editor.formatOnSaveMode": "file",
-    "editor.stickyScroll.enabled": false
+    "editor.formatOnSaveMode": "file"
   },
   "[ini]": {
     "editor.insertSpaces": true,
     "editor.tabSize": 2,
     "editor.formatOnSave": true,
-    "editor.formatOnSaveMode": "file",
-    "editor.stickyScroll.enabled": false
+    "editor.formatOnSaveMode": "file"
   },
   "[properties]": {
     "editor.insertSpaces": true,
     "editor.tabSize": 2,
     "editor.formatOnSave": true,
-    "editor.formatOnSaveMode": "file",
-    "editor.stickyScroll.enabled": false
+    "editor.formatOnSaveMode": "file"
   },
   "[conf]": {
     "editor.insertSpaces": true,
     "editor.tabSize": 2,
     "editor.formatOnSave": true,
-    "editor.formatOnSaveMode": "file",
-    "editor.stickyScroll.enabled": false
+    "editor.formatOnSaveMode": "file"
   },
   "[config]": {
     "editor.insertSpaces": true,
     "editor.tabSize": 2,
     "editor.formatOnSave": true,
-    "editor.formatOnSaveMode": "file",
-    "editor.stickyScroll.enabled": false
+    "editor.formatOnSaveMode": "file"
   },
   "[log]": {
     "editor.insertSpaces": true,
     "editor.tabSize": 2,
     "editor.formatOnSave": false,
-    "editor.stickyScroll.enabled": false,
     "editor.wordWrap": "on"
   },
   "[plaintext]": {
     "editor.insertSpaces": true,
     "editor.tabSize": 2,
     "editor.formatOnSave": false,
-    "editor.stickyScroll.enabled": false,
     "editor.wordWrap": "on"
   },
   // ===== TYPESCRIPT/JAVASCRIPT SETTINGS - DEEP PROGRAMMING =====
@@ -3633,16 +3727,17 @@
   "typescript.preferences.importModuleSpecifierEnding": "minimal",
   "typescript.preferences.quoteStyle": "single",
   "typescript.preferences.includePackageJsonAutoImports": "auto",
-  "typescript.inlayHints.parameterNames.enabled": "none",
+  // Inlay hints TS: bật tên tham số cho literal (rất hữu ích khi đọc call site), giữ tắt kiểu để đỡ rối mắt
+  "typescript.inlayHints.parameterNames.enabled": "literals",
   "typescript.inlayHints.parameterTypes.enabled": false,
   "typescript.inlayHints.variableTypes.enabled": false,
-  "typescript.inlayHints.propertyDeclarationTypes.enabled": false,
-  "typescript.inlayHints.functionLikeReturnTypes.enabled": false,
-  "typescript.inlayHints.enumMemberValues.enabled": false,
+  "typescript.inlayHints.propertyDeclarationTypes.enabled": true,
+  "typescript.inlayHints.functionLikeReturnTypes.enabled": true,
+  "typescript.inlayHints.enumMemberValues.enabled": true,
   "typescript.tsdk": "node_modules/typescript/lib",
   "typescript.enablePromptUseWorkspaceTsdk": true,
   "typescript.validate.enable": true,
-  "typescript.format.enable": true,
+  "typescript.format.enable": false,
   "javascript.updateImportsOnFileMove.enabled": "always",
   "javascript.suggest.autoImports": true,
   "javascript.suggest.completeFunctionCalls": true,
@@ -3657,14 +3752,29 @@
   "javascript.preferences.importModuleSpecifierEnding": "minimal",
   "javascript.preferences.quoteStyle": "single",
   "javascript.preferences.includePackageJsonAutoImports": "auto",
-  "javascript.inlayHints.parameterNames.enabled": "none",
+  "javascript.inlayHints.parameterNames.enabled": "literals",
   "javascript.inlayHints.parameterTypes.enabled": false,
   "javascript.inlayHints.variableTypes.enabled": false,
-  "javascript.inlayHints.propertyDeclarationTypes.enabled": false,
-  "javascript.inlayHints.functionLikeReturnTypes.enabled": false,
-  "javascript.inlayHints.enumMemberValues.enabled": false,
+  "javascript.inlayHints.propertyDeclarationTypes.enabled": true,
+  "javascript.inlayHints.functionLikeReturnTypes.enabled": true,
+  "javascript.inlayHints.enumMemberValues.enabled": true,
   "javascript.validate.enable": true,
-  "javascript.format.enable": true,
+  "javascript.format.enable": false,
+  // ===== C/C++ (clangd làm engine chính, tránh IntelliSense/format của C_Cpp đè lên clangd) =====
+  "C_Cpp.intelliSenseEngine": "disabled",
+  "C_Cpp.autocomplete": "Disabled",
+  "C_Cpp.formatting": "Disabled",
+  "clangd.arguments": [
+    "--background-index",
+    "--clang-tidy",
+    "--fallback-style=llvm",
+    "--suggest-missing-includes",
+    "--query-driver=/usr/bin/g++*,/usr/bin/clang++*",
+    "--header-insertion=iwyu",
+    "--completion-style=detailed"
+  ],
+  // GỢI Ý: path này mang tính máy cá nhân, nên đặt trong .vscode/settings.json của workspace nếu chia sẻ máy khác.
+  "clangd.path": "/home/ntbankey/.config/Code/User/globalStorage/llvm-vs-code-extensions.vscode-clangd/install/22.1.0/clangd_22.1.0/bin/clangd",
   // ===== PERFORMANCE OPTIMIZATIONS FOR LARGE CODEBASES =====
   "files.watcherExclude": {
     "**/.git/objects/**": true,
@@ -3720,51 +3830,8 @@
     "**/vendor": true,
     "**/target": true
   },
-  "accessibility.signals.terminalBell": {
-    "sound": "off"
-  },
-  "terminal.integrated.enableVisualBell": false,
-  "editor.guides.highlightActiveIndentation": true,
-  "settingsSync.ignoredExtensions": [
-    "google.gemini-cli-vscode-ide-companion",
-    "formulahendry.auto-rename-tag",
-    "dbaeumer.vscode-eslint",
-    "xabikos.javascriptsnippets",
-    "ms-toolsai.jupyter-renderers"
-  ],
-  "gitlens.ai.model": "vscode",
-  "gitlens.ai.vscode.model": "copilot:gpt-4.1",
-  "workbench.secondarySideBar.defaultVisibility": "hidden",
-  "git.ignoreLimitWarning": true,
-  // ===== RUST-ANALYZER SETTINGS =====
-  // Đã bỏ "linkedProjects" cố định 18 Cargo.toml -> để rust-analyzer
-  // tự phát hiện project theo workspace đang mở, tránh load cùng lúc
-  // toàn bộ 18 project (nguyên nhân chính gây RAM cao).
-  // Nếu cần làm việc song song nhiều project, hãy dùng multi-root
-  // workspace (.code-workspace) riêng cho từng project thay vì gộp hết ở đây.
-  "rust-analyzer.cachePriming.numThreads": "physical",
-  "rust-analyzer.checkOnSave": true,
-  "rust-analyzer.check.command": "clippy",
-  "rust-analyzer.check.allTargets": false,
-  "rust-analyzer.check.extraArgs": [
-    "--",
-    "-D",
-    "warnings"
-  ],
-  "rust-analyzer.imports.granularity.group": "module",
-  "rust-analyzer.assist.importMergeBehaviour": "module",
-  "rust-analyzer.cargo.buildScripts.invocationStrategy": "per_workspace",
-  "cmake.sourceDirectory": "/home/ntbankey/awesome-low-level-design/design-patterns/cpp/factory",
+  // ===== CMAKE (đã bỏ đường dẫn cứng "factory" — nên đặt trong workspace của project đó) =====
   "python-envs.defaultEnvManager": "ms-python.python:system",
   "python-envs.defaultPackageManager": "ms-python.python:pip",
-  "C_Cpp.intelliSenseEngine": "disabled",
-  "clangd.arguments": [
-    "--background-index",
-    "--clang-tidy",
-    "--fallback-style=llvm",
-    "--suggest-missing-includes",
-    "--query-driver=/usr/bin/g++*,/usr/bin/clang++*"
-  ],
-  "clangd.path": "/home/ntbankey/.config/Code/User/globalStorage/llvm-vs-code-extensions.vscode-clangd/install/22.1.0/clangd_22.1.0/bin/clangd",
   "material-code.primaryColor": "#62F0FC"
 }
